@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Michigan Home Affordability Planner (Shareable)</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f8fafc; color:#0f172a; margin:0; padding:20px;}
+    h1 { font-size:24px; margin-bottom:8px;}
+    .hint { color:#64748b; margin-bottom:16px;}
+  </style>
+</head>
+<body>
+  <h1>Michigan Home Affordability Planner <span style="font-size:12px;color:#155e75;">shareable .html</span></h1>
+  <p class="hint">Open this file in any browser. All calculations and charts run locally, nothing is uploaded.</p>
+  <canvas id="lineChart" width="600" height="300"></canvas>
+  <canvas id="pieChart" width="400" height="300"></canvas>
+  <p style="font-size:12px;color:#64748b;">Planning estimates only. Use lender quotes for actual rates, taxes, and insurance.</p>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    const ctx1 = document.getElementById('lineChart');
+    const ctx2 = document.getElementById('pieChart');
+
+    new Chart(ctx1, {
+      type:'line',
+      data:{
+        labels:[0,1,2,3,4,5],
+        datasets:[
+          {label:'Monthly PITI', data:[1800,1750,1700,1650,1600,1550], borderColor:'#ef4444'},
+          {label:'Utilization %', data:[80,78,75,72,70,68], borderColor:'#0ea5e9', yAxisID:'y1'}
+        ]
+      },
+      options:{scales:{y:{title:{display:true,text:'$'}}, y1:{position:'right',title:{display:true,text:'%'}}}}
+    });
+
+    new Chart(ctx2, {
+      type:'doughnut',
+      data:{
+        labels:['Housing','Utilities','Car','Groceries','Pets','Leftover'],
+        datasets:[{data:[1500,300,400,250,150,900], backgroundColor:['#ef4444','#64748b','#0ea5e9','#22c55e','#a855f7','#84cc16']}]
+      }
+    });
+  </script>
+</body>
+</html>
